@@ -1,0 +1,40 @@
+{% extends 'layouts/admin_base.html' %}
+
+{% block content %}
+
+<div class="card border-0 shadow-sm rounded-4 p-4">
+    <h2 class="mb-4">Editar Recurso</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Nombre del recurso</label>
+            <input type="text" name="title" value="{{ resource.title }}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Descripción</label>
+            <textarea name="description" class="form-control" rows="4">{{ resource.description }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label>Capacidad</label>
+            <input type="number" name="capacity" value="{{ resource.capacity }}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Tipo</label>
+            <select name="type" class="form-select">
+                <option value="Sala" {% if resource.type == 'Sala' %}selected{% endif %}>Sala</option>
+                <option value="Curso" {% if resource.type == 'Curso' %}selected{% endif %}>Curso</option>
+                <option value="Equipo" {% if resource.type == 'Equipo' %}selected{% endif %}>Equipo</option>
+            </select>
+        </div>
+        <div class="mb-4">
+            <label>Estado</label>
+            <select name="status" class="form-select">
+                <option {% if resource.status == 'Mantenimiento' %}selected{% endif %}>En mantenimiento</option>
+                <option {% if resource.status == 'Disponible' %}selected{% endif %}>Disponible</option>
+            </select>
+        </div>
+        <button class="btn btn-primary">Guardar cambios</button>
+    </form>
+</div>
+
+{% endblock %}

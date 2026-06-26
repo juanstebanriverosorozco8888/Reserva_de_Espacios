@@ -1,0 +1,169 @@
+{% extends 'layouts/user_base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Crear Reserva</h2>
+        <p class="text-muted">
+            Agrega una nueva reserva para un recurso disponible.
+        </p>
+    </div>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="mb-2">
+                        Recurso
+                    </label>
+
+                    <select
+                        name="resource_id"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccionar recurso
+                        </option>
+
+                        {% for resource in resources %}
+
+                            <option value="{{ resource.id }}">
+                                {{ resource.title }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="mb-2">
+                        Usuario asignado
+                    </label>
+
+                    <select
+                        name="assigned_to"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccionar usuario
+                        </option>
+
+                        {% for user in users %}
+
+                            <option value="{{ user.id }}">
+                                {{ user.name }} - {{ user.email }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="mb-2">
+                    Título de la reserva
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="mb-2">
+                    Fecha de reserva
+                </label>
+
+                <input
+                    type="date"
+                    name="reservation_date"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="mb-2">
+                        Hora de inicio
+                    </label>
+
+                    <input
+                        type="time"
+                        name="start_time"
+                        class="form-control"
+                        required
+                    >
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="mb-2">
+                        Hora de fin
+                    </label>
+
+                    <input
+                        type="time"
+                        name="end_time"
+                        class="form-control"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Crear Reserva
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

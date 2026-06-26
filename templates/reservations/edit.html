@@ -1,0 +1,192 @@
+{% extends 'layouts/admin_base.html' %}
+
+{% block content %}
+
+<div class="card border-0 shadow-sm rounded-4 p-4">
+
+    <h2 class="mb-4">
+        Editar Reserva
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Título de la reserva
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                value="{{ reservation.title }}"
+                class="form-control"
+                required
+            >
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Recurso
+            </label>
+
+            <select
+                name="resource_id"
+                class="form-select"
+                required
+            >
+
+                {% for resource in resources %}
+
+                <option
+                    value="{{ resource.id }}"
+                    {% if resource.id == reservation.resource_id %}
+                    selected
+                    {% endif %}
+                >
+                    {{ resource.title }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Usuario asignado
+            </label>
+
+            <select
+                name="assigned_to"
+                class="form-select"
+                required
+            >
+
+                {% for user in users %}
+
+                <option
+                    value="{{ user.id }}"
+                    {% if user.id == reservation.assigned_to %}
+                    selected
+                    {% endif %}
+                >
+                    {{ user.name }} - {{ user.email }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="row g-3 mb-3">
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Fecha de reserva
+                </label>
+
+                <input
+                    type="date"
+                    name="reservation_date"
+                    value="{{ reservation.reservation_date }}"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Hora inicio
+                </label>
+
+                <input
+                    type="time"
+                    name="start_time"
+                    value="{{ reservation.start_time }}"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Hora fin
+                </label>
+
+                <input
+                    type="time"
+                    name="end_time"
+                    value="{{ reservation.end_time }}"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                Estado
+            </label>
+
+            <select
+                name="status"
+                class="form-select"
+            >
+
+                <option
+                    value="Activa"
+                    {% if reservation.status == 'Activa' %}
+                    selected
+                    {% endif %}
+                >
+                    Activa
+                </option>
+
+                <option
+                    value="Cancelada"
+                    {% if reservation.status == 'Cancelada' %}
+                    selected
+                    {% endif %}
+                >
+                    Cancelada
+                </option>
+
+            </select>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-success"
+        >
+            Guardar cambios
+        </button>
+
+        <a
+            href="{% url 'reservation_list' %}"
+            class="btn btn-secondary"
+        >
+            Volver
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

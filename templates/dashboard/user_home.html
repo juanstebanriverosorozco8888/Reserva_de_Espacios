@@ -1,0 +1,32 @@
+{% extends 'layouts/user_base.html' %}
+
+{% block content %}
+<div class="content-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Bienvenido al panel de usuario</h2>
+            <p class="text-muted">Revisa tus reservas y el estado de tus espacios.</p>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h6 class="text-muted">Pendientes</h6>
+                <h2>{{ pending }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h6 class="text-muted">En progreso</h6>
+                <h2>{{ progress }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h6 class="text-muted">Completadas</h6>
+                <h2>{{ completed }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
